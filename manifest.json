@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Input Modifier",
+  "version": "1.0",
+  "description": "Triggers on YouTube when document loads and can modify input text boxes.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_title": "YouTube Input Modifier"
+  }
+}
